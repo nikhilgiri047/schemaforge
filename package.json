@@ -1,0 +1,16 @@
+{
+  "name": "schemaforge",
+  "version": "1.0.0",
+  "description": "SchemaForge — offline JSON Schema workbench: validate JSON against a schema, generate mock data from a schema, diff two schemas with impact scoring. One Node process, zero network.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": { "schemaforge": "src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve --port 8120",
+    "serve": "node src/cli.js serve",
+    "test": "node --test tests/*.test.js",
+    "lint": "node --check src/server.js && node --check src/cli.js && node --check src/schema/engine.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

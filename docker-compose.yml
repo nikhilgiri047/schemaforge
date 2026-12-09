@@ -1,0 +1,6 @@
+services:
+  schemaforge:
+    build: .
+    ports:
+      - "8120:8120"
+    restart: unless-stopped

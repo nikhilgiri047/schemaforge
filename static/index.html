@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SchemaForge — offline JSON Schema workbench</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+      <rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="url(#g)" stroke-width="2"/>
+      <path d="M10 12 L16 20 L22 12" stroke="url(#g)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">SchemaForge</span>
+      <span class="brand-sub">offline schema workbench</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="validate">Validate</button>
+    <button class="tab" data-tab="generate">Generate</button>
+    <button class="tab" data-tab="diff">Diff</button>
+  </nav>
+  <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">◐</button>
+</header>
+
+<main class="main">
+  <section class="toolbar">
+    <button id="loadDemo" class="btn primary small">Load demo</button>
+    <span class="muted small">JSON Schema subset: type, required, properties, items, enum, min/max, pattern, allOf/anyOf/oneOf</span>
+  </section>
+
+  <section class="panel active" id="panel-validate">
+    <div class="split">
+      <div class="card">
+        <div class="card-head"><h3>Schema</h3></div>
+        <textarea id="valSchema" class="textarea" spellcheck="false"></textarea>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Data</h3></div>
+        <textarea id="valData" class="textarea" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <button id="runValidate" class="btn primary" style="margin-top:10px;">Validate</button>
+    <div id="valResult" class="cf-result" style="margin-top:10px;"></div>
+  </section>
+
+  <section class="panel" id="panel-generate">
+    <div class="card">
+      <div class="card-head"><h3>Schema</h3></div>
+      <textarea id="genSchema" class="textarea" spellcheck="false"></textarea>
+    </div>
+    <button id="runGenerate" class="btn primary" style="margin-top:10px;">Generate mock data</button>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-head"><h3>Generated data</h3></div>
+      <pre id="genResult" class="cf-result"></pre>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-diff">
+    <div class="split">
+      <div class="card">
+        <div class="card-head"><h3>Schema A (old)</h3></div>
+        <textarea id="diffA" class="textarea" spellcheck="false"></textarea>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Schema B (new)</h3></div>
+        <textarea id="diffB" class="textarea" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <button id="runDiff" class="btn primary" style="margin-top:10px;">Diff</button>
+    <div id="diffResult" class="cf-result" style="margin-top:10px;"></div>
+    <div id="diffList" class="list" style="margin-top:10px;"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>SchemaForge · offline · zero network · JSON Schema subset validator, generator, and diff</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
+EOF
