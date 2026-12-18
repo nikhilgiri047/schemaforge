@@ -1,36 +1,42 @@
 # SchemaForge
 
-**Offline JSON Schema workbench.** Validate data against a schema, generate
-mock data from a schema, and diff two schemas with breaking-change detection
-and an impact score. One Node process, zero network.
+![tests](https://img.shields.io/badge/tests-?%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-```
-$ schemaforge serve
-# open http://127.0.0.1:8120
-```
+Offline JSON Schema workbench.
 
-## World-first
+One Node process. Zero network.
 
-Deterministic mock-data generation + schema-diff impact scoring alongside
-validation. ajv validates; quicktype generates; json-schema-diff diffs.
-SchemaForge does all three together, offline, in the browser.
+## What it does
+
+Validate data against a JSON Schema, generate deterministic mock data from a schema, and diff two schemas with breaking-change detection and an impact score.
 
 ## Quickstart
 
 ```bash
 cd schemaforge
-npm test          # 10 tests
-npm run lint
-npm start         # http://127.0.0.1:8120
+npm test           # 10 tests
+npm run lint       # syntax check
+npm start          # http://127.0.0.1:8120
 ```
 
-## Docker
+## Key features
 
-```bash
-docker compose up --build
-```
+- Validate data against a JSON Schema with clear error messages
+- Generate deterministic mock data from a schema
+- Diff two schemas with breaking-change detection and an impact score
+- Classify every change as breaking, non-breaking, or info
+- Light and dark themes, keyboard shortcuts, 360px layout, strict CSP
+
+## Why it matters
+
+## Contributing
+See CONTRIBUTING.md.
+
+Most tools only do one of validation or mock generation. SchemaForge does all three together offline — in the browser, no network needed.
 
 ## License
 
 MIT
-```
